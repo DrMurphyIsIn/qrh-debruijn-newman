@@ -117,6 +117,14 @@ LICENSE; it is treated as Apache-2.0 by the owner's decision of 11 October 2026,
 on file, and attribution to Baiying Liu kept. A LICENSE has been requested from him. The theorem that the
 half-plane holds is his, built on OpenAI's.
 
+## Version 1.2: a status note (November 2026)
+
+No result, Lean file or proof changes. The paper gains a dated status note:
+
+> In November 2026 a Lean 4 development, lsernau/grh-lean (described by its repository as a rewrite of the Alpöge–Claude development), was released that states the Riemann Hypothesis and four forms of the Generalized Riemann Hypothesis for Dirichlet L-functions, in its own definitions, as theorems. In our replay of it at commit 72fead10, an automated replay on one machine, the tool Comparator accepted its five statements with the standard three axioms under a reduced set of five kernels (lean4lean not run), with the tool's own sandbox disabled (riemann-hypothesis-lean, survey entry CALIBRATION, v1.2.1, doi:10.5281/zenodo.24697600). By the repository's own statement no mathematician has read the proof through. We have not audited its mathematics, and nothing in the paper depends on it. Where the paper calls the Riemann Hypothesis open, that is its status in the published literature.
+
+If that artefact's proof is correct, then Λ = 0: the Riemann Hypothesis is Λ ≤ 0, and Λ ≥ 0 is Rodgers and Tao's theorem. That implication is classical and is not composed in Lean here.
+
 ## What this does and does not advance
 
 It does not move the frontier on Λ. The bound 9/32 is weaker than 0.22, and 0.22 is weaker than
@@ -132,7 +140,7 @@ honestly. One number from the paper is worth keeping in mind: a zero-free half-p
 
 ## The paper
 
-`paper/paper.pdf`, CC-BY-4.0; archived with this repository at Zenodo, DOI [10.5281/zenodo.23324360](https://doi.org/10.5281/zenodo.23324360) for v1.1.0, [10.5281/zenodo.23269135](https://doi.org/10.5281/zenodo.23269135) for v1.0.0, and [10.5281/zenodo.23269134](https://doi.org/10.5281/zenodo.23269134) for all versions. It states the two theorems as formalized, walks through the
+`paper/paper.pdf`, CC-BY-4.0; archived with this repository at Zenodo, DOI [10.5281/zenodo.24697843](https://doi.org/10.5281/zenodo.24697843) for v1.2.0, [10.5281/zenodo.23324360](https://doi.org/10.5281/zenodo.23324360) for v1.1.0, [10.5281/zenodo.23269135](https://doi.org/10.5281/zenodo.23269135) for v1.0.0, and [10.5281/zenodo.23269134](https://doi.org/10.5281/zenodo.23269134) for all versions. It states the two theorems as formalized, walks through the
 composition, documents the cross-pin seam and the single-pin port, lays out the verification
 chain with a trust table, and says plainly what is and is not established.
 

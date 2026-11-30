@@ -48,7 +48,7 @@
 \title{A kernel-checked bound $\Lam \le 9/32$ for the de Bruijn--Newman constant\\
 from OpenAI's quasi-Riemann hypothesis}
 \author{Peter W. Murphy}
-\date{October 9, 2026; v1.1, October 12, 2026\\[2pt] \small Repository \url{https://github.com/DrMurphyIsIn/qrh-debruijn-newman} \;$\cdot$\; DOI \url{https://doi.org/10.5281/zenodo.23324360}}
+\date{October 9, 2026; v1.1, October 12, 2026; v1.2, November 30, 2026\\[2pt] \small Repository \url{https://github.com/DrMurphyIsIn/qrh-debruijn-newman} \;$\cdot$\; DOI \url{https://doi.org/10.5281/zenodo.24697843}}
 
 \begin{document}
 \maketitle
@@ -414,6 +414,8 @@ and it beats Platt--Trudgian when $\theta < \tfrac12 + \sqrt{0.1} \approx 0.8162
 
 \paragraph{On the Riemann Hypothesis.} Nothing here bears on it. A half-plane at $\tfrac12 + \varepsilon$ gives $\Lam \le 2\varepsilon^2$ through this route, and $\Lam = 0$ requires $\varepsilon = 0$, which is the Riemann Hypothesis itself. The conversion cannot close the gap; at best it transports progress on the half-plane into progress on $\Lam$, with a quadratic loss. The registry marks every one of the four nodes, and this paper marks every section, with the sentence that the project has carried on every artifact since its first day: \lean{conjecture1\_proved = False}.
 
+\paragraph{Status note (November 2026).} In November 2026 a Lean~4 development, \texttt{lsernau/grh-lean} (described by its repository as a rewrite of the Alp\"oge--Claude development), was released that states the Riemann Hypothesis and four forms of the Generalized Riemann Hypothesis for Dirichlet $L$-functions, in its own definitions, as theorems. In our replay of it at commit \texttt{72fead10}, an automated replay on one machine, the tool Comparator accepted its five statements with the standard three axioms under a reduced set of five kernels (lean4lean not run), with the tool's own sandbox disabled \cite{RHSurvey}. By the repository's own statement no mathematician has read the proof through. We have not audited its mathematics, and nothing in this paper depends on it. Where this paper calls the Riemann Hypothesis open, that is its status in the published literature. If that artefact's proof is correct, then $\Lam = 0$: the Riemann Hypothesis is $\Lam \le 0$, and $\Lam \ge 0$ is \cite{RT}. That implication is classical and is not composed in Lean here, and the route of this paper would then be superseded rather than extended.
+
 \paragraph{On method.} Two things from the exercise seem to us to be of use beyond it. The first is the fidelity analysis of \cref{sec:seam}: when two formal results are to be composed across library revisions, exporting both and walking the meaning closure of the shared statement is cheap, mechanical, and decisive about whether a kernel can check the composition or whether a human must assert it. We expect this situation to become common as formal libraries are released by many hands at many pins. The second is the governance of \cref{sec:registry}. The useful part of it was not the tooling but the refusal built into the tooling: the read-back command would not accept a self-audit, and the judge would not record a pass on a node that was not yet granted. Those refusals forced the order read-back, grant, judge, record, and forced a person other than the authoring sessions into the loop. A result that enters the record that way carries its own provenance.
 
 \section*{Acknowledgements}
@@ -448,9 +450,11 @@ The theorem $\zeta(s) \ne 0$ for $\re s > 7/8$ is OpenAI's \cite{OAIqrh,OAImath}
 
 \bibitem{OAImath} OpenAI, \texttt{openai/math}: Lean formalizations and preprints, commit \texttt{adc7f1241b42e322a6451854ab7e4b4c146bf78a} (October 6, 2026), Apache License 2.0. \url{https://github.com/openai/math}. The theorem used here is \texttt{OAI.riemannZeta\_ne\_zero\_of\_seven\_eighths\_lt\_re} in \texttt{lean/OAI/NumberTheory/DirichletL/Nonvanishing.lean}; its Comparator challenge is \texttt{lean/ComparatorChallenges/QuasiRiemannHypothesis.lean}.
 
+\bibitem{RHSurvey} P.~W. Murphy, \texttt{riemann-hypothesis-lean}: the RH record and approaches survey, entry CALIBRATION (the grh-lean replay, and FORM-1), v1.2.1, 2026, \url{https://doi.org/10.5281/zenodo.24697600}.
+
 \bibitem{Arda} P.~W. Murphy, Arda: the Telperion engine and the missions registry, \url{https://github.com/DrMurphyIsIn/Arda}. The \texttt{dbn} island is \texttt{telperion/examples/dbn/lean}; the bridge island is \texttt{telperion/examples/oai\_qrh\_bridge}; the registry nodes are \texttt{RH\_dbn\_real\_zeros\_of\_zeta\_halfplane}, \texttt{RH\_dbn\_real\_zeros\_of\_qrh}, \texttt{RH\_zeta\_zero\_free\_seven\_eighths} and \texttt{RH\_dbn\_real\_zeros\_nine\_thirtyseconds} in \texttt{telperion/missions/rh}.
 
-\bibitem{Repo} P.~W. Murphy, \texttt{qrh-debruijn-newman}: Lean sources, scripts, audit records and this paper, \url{https://github.com/DrMurphyIsIn/qrh-debruijn-newman}, v1.0.0 (2026), archived at Zenodo, \url{https://doi.org/10.5281/zenodo.23269135} (this version) and \url{https://doi.org/10.5281/zenodo.23269134} (all versions).
+\bibitem{Repo} P.~W. Murphy, \texttt{qrh-debruijn-newman}: Lean sources, scripts, audit records and this paper, \url{https://github.com/DrMurphyIsIn/qrh-debruijn-newman}, v1.2.0 (2026), archived at Zenodo, \url{https://doi.org/10.5281/zenodo.24697843} (this version, v1.2.0; v1.1.0 is 10.5281/zenodo.23324360; v1.0.0 is 10.5281/zenodo.23269135) and \url{https://doi.org/10.5281/zenodo.23269134} (all versions).
 
 \bibitem{LiCrit} N.~Bulka, \texttt{li-criterion-rh-equivalence-lean}, commit \texttt{35df682f}, Apache License 2.0. \url{https://github.com/nicholasbulka/li-criterion-rh-equivalence-lean}.
 
